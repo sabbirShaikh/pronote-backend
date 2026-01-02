@@ -7,7 +7,12 @@ import notesRouter from './routes/notesRouter.js';
 
 
 const app = express();
-app.use(cors())
+app.use(
+  cors({
+    origin: "https://pronote-notesapp.netlify.app",
+    credentials: true,
+  })
+);
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
